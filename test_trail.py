@@ -18,6 +18,8 @@ class TrailTests(unittest.TestCase):
             source.write_text(original)
             cmd = [sys.executable, str(Path(__file__).with_name("trail.py")), str(source)]
             report = json.loads(subprocess.check_output(cmd))
+            self.assertEqual(report["fast_intervals"][0]["start_time"], "2025-01-01T10:01:00Z")
+            self.assertEqual(report["fast_intervals"][0]["end_time"], "2025-01-01T10:03:00Z")
             self.assertEqual([(r["segment"], r["start"], r["end"], r["seconds"]) for r in report["fast_intervals"]],
                              [(1, 2, 4, 120), (2, 2, 4, 120)])
             crop = cmd + ["--keep-through", "1:2", "--output", str(output)]

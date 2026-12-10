@@ -42,7 +42,10 @@ def inspect(segments, speed, duration):
                 distance += km
             if start is not None and (not fast or i == len(points)):
                 if elapsed >= duration:
-                    findings.append(dict(segment=seg, start=start, end=i if fast else i-1,
+                    end = i if fast else i - 1
+                    findings.append(dict(segment=seg, start=start, end=end,
+                                         start_time=points[start-1].findtext("{*}time"),
+                                         end_time=points[end-1].findtext("{*}time"),
                                          seconds=elapsed, km=round(distance, 3)))
                 start = None
                 elapsed = distance = 0
